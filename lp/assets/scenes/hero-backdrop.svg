@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1238" viewBox="0 0 2200 1238">
+  <!-- Studio backdrop of the hero (wall, lime glow, floor, soft shadow). Same frame as hero-device-cutout-*.webp
+       so both line up under the same object-fit/object-position. -->
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#D0D2CA"/>
+      <stop offset=".45" stop-color="#E5E8D9"/>
+      <stop offset="1" stop-color="#DCE1D1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1590" cy="600" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C8FA5E"/>
+      <stop offset=".5" stop-color="#CEF878" stop-opacity=".85"/>
+      <stop offset=".72" stop-color="#D8F2A0" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#E2EFC0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".6" stop-color="#EEEFEA" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#EEEFEA" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#E9E9E4"/>
+    </linearGradient>
+    <linearGradient id="floorSide" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#E4E4DF" stop-opacity=".5"/>
+      <stop offset=".6" stop-color="#E4E4DF" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#F3F4EE" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F3F4EE" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="fadeIn" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="floorMask" maskUnits="userSpaceOnUse" x="0" y="840" width="2200" height="398"><rect y="840" width="2200" height="398" fill="url(#fadeIn)"/></mask>
+    <filter id="soft" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="2200" height="1238" fill="url(#wall)"/>
+  <rect width="2200" height="1238" fill="url(#glow)"/>
+  <rect width="2200" height="1238" fill="url(#floor)"/>
+  <rect y="840" width="2200" height="398" fill="url(#floorSide)" mask="url(#floorMask)"/>
+  <ellipse cx="1260" cy="1104" rx="500" ry="30" fill="#93A472" fill-opacity=".6" filter="url(#soft)"/>
+</svg>
