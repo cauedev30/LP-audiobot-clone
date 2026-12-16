@@ -4,24 +4,35 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>
+  // CONFIGURAÇÃO DA PÁGINA: tudo o que muda fica aqui.
+  var CONFIG = {
+    whatsapp: "",  // 55 + DDD + número, só dígitos. Vazio: abre o WhatsApp sem destinatário.
+    mensagem: "Olá! Vi o anúncio do AudioBot e quero saber mais.",
+    pixelId: ""    // ID do Pixel da Meta. Vazio: o Pixel não carrega.
+  };
+</script>
+<script>
   // Marca JS ativo: o .reveal só esconde conteúdo quando há JS pra revelá-lo (sem JS, tudo visível).
   document.documentElement.classList.add("js");
-  // LP na raiz: se o visitante já tem sessão, vai direto ao painel (sem flash da LP). Lê o
-  // cookie-dica ab_logged_in (NÃO é a credencial — só sinaliza que há sessão; o app revalida).
-  // Namespaceado por ambiente (#81), igual ao resto da auth: "stg_" em staging.
-  try {
-    var ns = location.hostname.indexOf("audiobot-staging") === 0 ? "stg_" : "";
-    if (document.cookie.split("; ").indexOf(ns + "ab_logged_in=1") !== -1) location.replace("/dashboard");
-  } catch (e) {}
+  // Pixel da Meta (código padrão). O clique no WhatsApp é enviado no fim da página.
+  if (CONFIG.pixelId) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq("init", CONFIG.pixelId);
+    fbq("track", "PageView");
+  }
 </script>
 <title>AudioBot · A voz do seu negócio vira inteligência</title>
 <meta name="description" content="O AudioBot capta o áudio dos ambientes do seu negócio, transcreve em português e entrega relatórios de IA sob demanda. Planos a partir de R$ 339/mês." />
+<meta name="robots" content="noindex" />
 <meta name="theme-color" content="#F3F6EE" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="AudioBot · A voz do seu negócio vira inteligência" />
 <meta property="og:description" content="Capta o áudio dos ambientes do seu negócio, transcreve em português e entrega o que importa. Voice Data Intelligence." />
 <meta property="og:locale" content="pt_BR" />
-<meta property="og:url" content="https://audiobot.geniai.app/" />
 <meta property="og:site_name" content="AudioBot" />
 <meta property="og:image" content="https://audiobot.geniai.app/lp/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -30,51 +41,10 @@
 <meta name="twitter:title" content="AudioBot · A voz do seu negócio vira inteligência" />
 <meta name="twitter:description" content="Capta o áudio dos ambientes do seu negócio, transcreve em português e entrega o que importa." />
 <meta name="twitter:image" content="https://audiobot.geniai.app/lp/og.png" />
-<link rel="canonical" href="https://audiobot.geniai.app/" />
 <link rel="icon" type="image/svg+xml" href="/lp/favicon.svg" />
 
 <!-- Dados estruturados (schema.org): ajuda Google + IAs a entenderem o produto e os planos.
      Só afirma o que é visível na página: 3 planos × 4 prazos (mensal, 3, 6 e 12 meses) = 12 ofertas, de R$339 a R$1179. Sem rating (não temos — não inventar). -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://audiobot.geniai.app/#organization",
-      "name": "GeniAI",
-      "url": "https://audiobot.geniai.app/",
-      "logo": "https://audiobot.geniai.app/lp/assets/logo-color.svg"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://audiobot.geniai.app/#website",
-      "url": "https://audiobot.geniai.app/",
-      "name": "AudioBot",
-      "inLanguage": "pt-BR",
-      "publisher": { "@id": "https://audiobot.geniai.app/#organization" }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://audiobot.geniai.app/#app",
-      "name": "AudioBot",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "inLanguage": "pt-BR",
-      "url": "https://audiobot.geniai.app/",
-      "description": "O AudioBot capta o áudio dos ambientes do seu negócio, transcreve em português e entrega relatórios de IA sob demanda.",
-      "publisher": { "@id": "https://audiobot.geniai.app/#organization" },
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "BRL",
-        "lowPrice": "339",
-        "highPrice": "1179",
-        "offerCount": "12"
-      }
-    }
-  ]
-}
-</script>
 
 <!-- Fontes self-hosted (zero third-party: privacidade/LGPD + LCP). Variable woff2, subset latin
      cobre todo o pt-BR. Preload das duas críticas do herói (Geist display + Inter Tight corpo). -->
@@ -144,7 +114,7 @@
   header.on-light .nav__links a:hover { color: var(--ink); }
   header.on-light .btn-line { border-color: var(--line); color: var(--ink); }
   .nav__cta { display: flex; gap: 8px; }
-  @media (max-width: 960px) { .nav__links, .nav__login { display: none; } .nav__cta { margin-left: auto; } }
+  @media (max-width: 960px) { .nav__links { display: none; } .nav__cta { margin-left: auto; } }
 
   /* HERO: single product shot on a light studio */
   .hero { min-height: 100dvh; padding: 0; overflow: hidden; display: grid; align-items: center; background: #F3F6EE; isolation: isolate; }
@@ -506,7 +476,7 @@
   <div class="wrap nav">
     <a class="nav__logo" href="#top" aria-label="AudioBot, início"><img class="l-light" src="/lp/assets/logo-white.svg" alt="AudioBot" width="120" height="26" /><img class="l-dark" src="/lp/assets/logo-color.svg" alt="AudioBot" width="120" height="26" /></a>
     <nav class="nav__links" aria-label="Seções"><a href="#ouca">Ouça funcionando</a><a href="#como">Como funciona</a><a href="#aparelho">O aparelho</a><a href="#planos">Planos</a><a href="#privacidade">Privacidade</a></nav>
-    <div class="nav__cta"><a class="btn btn-line btn-sm nav__login" href="/login">Entrar</a><a class="btn btn-lime btn-sm mag" href="/signup">Aderir ao AudioBot</a></div>
+    <div class="nav__cta"><a class="btn btn-lime btn-sm mag" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="topo">Falar no WhatsApp</a></div>
   </div>
 </header>
 
@@ -522,7 +492,7 @@
         <h1 id="heroTitle">Descubra o que você <span class="lime">ainda não sabe</span> sobre o seu negócio.</h1>
         <p class="hero__sub">O AudioBot capta o áudio dos ambientes do seu negócio, transcreve em português e entrega o que importa.</p>
         <div class="hero__actions">
-          <a class="btn btn-navy mag" href="/signup">Aderir ao AudioBot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-navy mag" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="inicio">Falar no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-line" href="#ouca">Ouça funcionando</a>
         </div>
       </div>
@@ -675,7 +645,7 @@
           <details><summary>Salvaguardas na IA</summary><p>Os relatórios são orientados a não expor dados sensíveis, como documentos e CPF, e a resistir a manipulação.</p></details>
           <details><summary>O consentimento é seu</summary><p>Gravar um ambiente exige avisar quem está nele. A LGPD coloca essa responsabilidade em você, e o produto entrega as ferramentas de controle.</p></details>
         </div>
-        <nav class="legal rv" aria-label="Documentos legais"><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Uso</a><a href="/suboperadores">Política de Suboperadores</a><a href="/confidencialidade">Termo de Confidencialidade</a></nav>
+        <nav class="legal rv" aria-label="Documentos legais"><a href="https://audiobot.geniai.app/privacidade" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://audiobot.geniai.app/termos" target="_blank" rel="noopener">Termos de Uso</a><a href="https://audiobot.geniai.app/suboperadores" target="_blank" rel="noopener">Política de Suboperadores</a><a href="https://audiobot.geniai.app/confidencialidade" target="_blank" rel="noopener">Termo de Confidencialidade</a></nav>
       </div>
     </div>
   </section>
@@ -703,7 +673,7 @@
           <div class="t t-6"><p class="plan__price"><b>R$&nbsp;359</b><span>/mês</span></p><p class="plan__term">Fidelidade de 6 meses</p><p class="plan__save">R$&nbsp;40 a menos por mês</p></div>
           <div class="t t-12"><p class="plan__price"><b>R$&nbsp;339</b><span>/mês</span></p><p class="plan__term">Fidelidade de 12 meses</p><p class="plan__save">R$&nbsp;60 a menos por mês</p></div>
           <ul><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>248 h de gravação por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>4.500 créditos de IA por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Relatórios sob demanda</li></ul>
-          <a class="btn btn-line" href="/signup">Aderir ao AudioBot</a>
+          <a class="btn btn-line" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="plano-8h">Quero este plano</a>
         </article>
         <article class="plan glass plan--pop rv" style="--d:.1s">
           <span class="plan__tag">Mais escolhido</span>
@@ -713,7 +683,7 @@
           <div class="t t-6"><p class="plan__price"><b>R$&nbsp;539</b><span>/mês</span></p><p class="plan__term">Fidelidade de 6 meses</p><p class="plan__save">R$&nbsp;60 a menos por mês</p></div>
           <div class="t t-12"><p class="plan__price"><b>R$&nbsp;509</b><span>/mês</span></p><p class="plan__term">Fidelidade de 12 meses</p><p class="plan__save">R$&nbsp;90 a menos por mês</p></div>
           <ul><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>372 h de gravação por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>6.600 créditos de IA por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Relatórios sob demanda</li></ul>
-          <a class="btn btn-navy mag" href="/signup">Aderir ao AudioBot</a>
+          <a class="btn btn-navy mag" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="plano-12h">Quero este plano</a>
         </article>
         <article class="plan glass rv" style="--d:.2s">
           <h3 class="plan__hours">24 h por dia</h3>
@@ -722,7 +692,7 @@
           <div class="t t-6"><p class="plan__price"><b>R$&nbsp;1.059</b><span>/mês</span></p><p class="plan__term">Fidelidade de 6 meses</p><p class="plan__save">R$&nbsp;120 a menos por mês</p></div>
           <div class="t t-12"><p class="plan__price"><b>R$&nbsp;999</b><span>/mês</span></p><p class="plan__term">Fidelidade de 12 meses</p><p class="plan__save">R$&nbsp;180 a menos por mês</p></div>
           <ul><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>744 h de gravação por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>13.200 créditos de IA por mês</li><li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Relatórios sob demanda</li></ul>
-          <a class="btn btn-line" href="/signup">Aderir ao AudioBot</a>
+          <a class="btn btn-line" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="plano-24h">Quero este plano</a>
         </article>
       </div>
       <p class="plans__note rv">Precisa de mais? Compre pacotes de crédito e horas extras a qualquer momento, sem trocar de plano.</p>
@@ -743,7 +713,7 @@
     <div class="wrap">
       <h2 class="h2 rv">A conversa termina. <span class="lime">O conhecimento fica.</span></h2>
       <p class="lead rv">Descubra hoje o problema que só apareceria daqui a seis meses.</p>
-      <div class="hero__actions rv"><a class="btn btn-lime mag" href="/signup">Aderir ao AudioBot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="hero__actions rv"><a class="btn btn-lime mag" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp="final">Falar no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -751,7 +721,7 @@
 <footer>
   <div class="wrap foot">
     <img src="/lp/assets/logo-color.svg" alt="AudioBot" width="104" height="22" />
-    <nav aria-label="Documentos legais"><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Uso</a><a href="/suboperadores">Política de Suboperadores</a><a href="/confidencialidade">Termo de Confidencialidade</a></nav>
+    <nav aria-label="Documentos legais"><a href="https://audiobot.geniai.app/privacidade" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://audiobot.geniai.app/termos" target="_blank" rel="noopener">Termos de Uso</a><a href="https://audiobot.geniai.app/suboperadores" target="_blank" rel="noopener">Política de Suboperadores</a><a href="https://audiobot.geniai.app/confidencialidade" target="_blank" rel="noopener">Termo de Confidencialidade</a></nav>
     <span class="foot__by">Um produto GeniAI</span>
   </div>
 </footer>
@@ -965,6 +935,25 @@
     section.querySelectorAll('input[name="term"]').forEach(function (r) { r.addEventListener("change", function () {
       var parts = Array.prototype.map.call(section.querySelectorAll(".plan"), function (plan) { return plan.querySelector(".plan__hours").textContent + ": " + plan.querySelector(".t-" + r.value + " .plan__price b").textContent + " por mês"; });
       status.textContent = (r.value === "1" ? "Preços sem fidelidade" : "Preços com fidelidade de " + r.value + " meses") + ". " + parts.join("; ") + ".";
+    }); });
+  })();
+
+  /* WhatsApp: monta a mensagem de cada botão e avisa o Pixel no clique */
+  function linkWhatsApp(texto) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto); }
+  (function () {
+    var botoes = document.querySelectorAll("[data-whatsapp]");
+    function mensagem(botao) {
+      var plano = botao.closest(".plan");
+      if (!plano) return CONFIG.mensagem;
+      var prazo = document.querySelector('input[name="term"]:checked').value;
+      return "Olá! Vi o anúncio do AudioBot e quero o plano de " + plano.querySelector(".plan__hours").textContent + ", " + (prazo === "1" ? "mensal, sem fidelidade." : "com fidelidade de " + prazo + " meses.");
+    }
+    function atualizar() { botoes.forEach(function (b) { b.href = linkWhatsApp(mensagem(b)); }); }
+    atualizar();
+    document.getElementById("planos").addEventListener("change", atualizar);
+    botoes.forEach(function (b) { b.addEventListener("click", function () {
+      atualizar(); // o navegador pode ter restaurado outro prazo ao voltar para a página
+      if (window.fbq) fbq("track", "Contact", { content_name: b.dataset.whatsapp });
     }); });
   })();
 
