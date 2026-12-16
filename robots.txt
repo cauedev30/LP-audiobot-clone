@@ -1,0 +1,4 @@
+# A leitura fica liberada de propósito: o Google precisa abrir a página para ver o noindex,
+# e a Meta precisa abrir a página para revisar o anúncio.
+User-agent: *
+Allow: /
